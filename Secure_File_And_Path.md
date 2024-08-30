@@ -40,3 +40,23 @@ In order to continue trusting the directories without error when a user has exec
 ## Windows Environments
 
 Working on documentation...will be updated next checkin...starting with POSIX since that seems to be what most users of openSeaChest report using.
+
+
+## References 
+
+* [FIO15-C. Ensure that file operations are performed in a secure directory](https://wiki.sei.cmu.edu/confluence/display/c/FIO15-C.+Ensure+that+file+operations+are+performed+in+a+secure+directory)
+
+* [ENV02-C. Beware of multiple environment variables with the same effective name](https://wiki.sei.cmu.edu/confluence/display/c/ENV02-C.+Beware+of+multiple+environment+variables+with+the+same+effective+name)
+
+## Relevant Common Weaknesses Addressed 
+
+* [CWE - CWE-20: Improper Input Validation](https://cwe.mitre.org/data/definitions/20.html)
+
+* [CWE - CWE-117: Improper Output Neutralization for Logs](https://cwe.mitre.org/data/definitions/117.html)
+
+* [CWE - CWE-284: Improper Access Control](https://cwe.mitre.org/data/definitions/284.html)
+
+* [CWE - CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')](https://cwe.mitre.org/data/definitions/22.html)
+
+* [CWE - CWE-552: Files or Directories Accessible to External Parties](https://cwe.mitre.org/data/definitions/552.html
+)
