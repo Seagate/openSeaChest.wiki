@@ -39,8 +39,27 @@ In order to continue trusting the directories without error when a user has exec
 
 ## Windows Environments
 
-Working on documentation...will be updated next checkin...starting with POSIX since that seems to be what most users of openSeaChest report using.
+Windows has much more complicated permissions than POSIX environments and validation is a bit trickier to describe, but Seagate has implemented a similar process to determine if a directory or file is secure in Windows. 
 
+In Windows, every user has a SID (Security Identifier) as does the system, administrators, Windows update service, etc. 
+
+There is no single “administrator” with permissions like root, but there are lots of similarities with what are called “Well known SIDs” that can be easily identified in Windows. 
+
+In Windows, the directory C:\Users\yourUsernameHere where “yourUsernameHere” is your currently logged in user will have permission to access for only the Administrators, System, and the User. This is a trusted directory, as are the default Documents, Pictures, Videos, etc. folders that are set up by default for a user. 
+
+C:\Users\UsernameHere and subdirectories are the only directories that can be evaluated for trust (and they should be safe by default Windows permissions that are applied to this directory and the subdirectories). If a user’s folder or subfolder is granted permission to share to others, it will not be trusted, just like in POSIX systems. 
+
+The C:\ directory, where Windows is usually installed (although the tools will also support other volume letter identifiers, ex: G:\\) is set up with permission for Administrators, System, Authenticated Users, and Users (meaning ALL users).
+
+C:\ is NOT a trusted directory by Seagate software since this directory is accessible by everyone on the system by default and this set of permissions CANNOT be changed. 
+
+Creating a new directory on C:\, even as your logged in user automatically assumes some permissions from C:\ that cannot be removed as well! It is possible that at some subfolder depth these permissions can be removed, but this has not been verified. 
+
+C:\Users\ is another special case that is only trusted by Seagate software to get to the current user’s directory because it is also accessible by “Everyone”.
+
+This directory cannot and should not be used to save files to by Seagate’s software and the current logged in user’s directory should be used instead. 
+
+If customers run into issues with these rules or have other customizations to their permissions, they will need to be evaluated on a case-by-case basis to see if they can be supported under these security rules. 
 
 ## References 
 
