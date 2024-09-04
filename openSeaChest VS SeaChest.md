@@ -4,7 +4,7 @@ For the most part openSeaChest and SeaChest are almost identicle, however there 
 
 openSeaChest supports all standardized behavior and approved Seagate vendor unique behavior.
 
-As of September 9, 2024 SeaChest has the following features that are not found in openSeaChest:
+As of September 4, 2024 SeaChest has the following features that are not found in openSeaChest:
 
 * TCG Revert and RevertSP
     * Need to remove some Seagate unique IP and behavior from library code before it can be opensourced.
