@@ -2,9 +2,9 @@
 
 Starting with openSeaChest's v24.08 release many new security enhancements were made.
 
-The most noticable for users is that files must only be accessed from secure directories.
+The most noticeable for users is that files must only be accessed from secure directories.
 
-The most noticable case for a user will likely be when trying to perform a firmware update as it may fail to open the file. When openSeaChest is attempting to access the file, it now checks the permissions to every directory in the path to this file to make sure it is secure.
+The most noticeable case for a user will likely be when trying to perform a firmware update as it may fail to open the file. When openSeaChest is attempting to access the file, it now checks the permissions to every directory in the path to this file to make sure it is secure.
 
 This security improvement was made by following the SEI Cert-C Coding Standard which defines a way to ensure secure practices with files and directories for C applications. See the References section for more information. 
 
