@@ -38,6 +38,7 @@ As you are reading the openSeaChest Wiki, you will likely come across various te
 * `IOCTL` - I/O Control
     * A function provided by the operating system to perform a specific I/O operation to a specific device. `ioctl()` in POSIX systems and `DeviceIOControl()` in Windows.
 * `IOPS` - I/O's Per Second
+* `IP` - Intellectual Property (Related to Vendor Specific behaviors and data reporting)
 * `ISA` - Industry Standard Architecture (bus from IBM PC/AT and PC/XT)
 * `ISE` - Instant Secure Erase
     * This is used to describe a cryptographic erase by instructing the storage device to change the cryptographic key. This may use a variety of different drive features or capabilities and is a very generic acronym.
