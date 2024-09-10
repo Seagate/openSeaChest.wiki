@@ -1,6 +1,6 @@
 # Sanitizing Storage Devices
 
-Sanitizing, deleting, or erasing data is an important part of a storage device when you are done using it.
+Sanitizing, deleting, or erasing data is an important part of a storage device when you are done using it and ready to repurpose it or destroy or recycle it.
 
 Over the years, advice on the best methods to remove all data from a device has changed, but often that information is still readily found searching the web. So what is the recommendation for today's storage devices?
 
