@@ -96,6 +96,22 @@ Be aware that businesses in some countries may have specific requirements for us
 
 Each of the features listed above, other than simple overwrite, are controlled by a device's firmware and may be optional in their command standard. A vendor may support some of these methods, or they may support only the simple overwrite. In `openSeaChest_Erase`, the option `--showEraseSupport` will check what the device supports and provide a list of what methods are supported and whether they are capable of `purge` or `clear`.
 
+## Selecting a Sanitization Method
+
+With so many options one question that can come up is what method is the best?
+
+There is no direct answer to this question as it may depend on other factors like whether the cryptographic erase is a trusted method or not (some people or organizations may not consider this good enough).
+Another factor is how long do you want to wait for the sanitization to complete? Cryptographic erase is instantaneous and overwrite can take hours or days to complete.
+
+The best thing to do is first figure out what your device supports from the `openSeaChest_Erase -d <handle> --showEraseSupport` output.
+If any of the supported methods are considered a `purge` as showing in that output or the table above, that is a preferred method above any `clear`. Some devices may not support `purge` and only a clear is available. This is still worth doing in any case as it removes easily accessible user data for you.
+
+The output of the `--showEraseSupport` also attempts to organize the list from fastest method to slowest method. A time estimate is also provided, but be aware it is only an estimate and the real time may vary.
+
+If cryptographic erase is supported on the device, but it is not trusted for one reason or another, another option you could do is first run the cryptographic erase, then follow it with another trusted method such as an overwrite. The benefit in this case is data is instantly changed by changing the cryptographic key and when an overwrite is started afterwards it will begin writing new data before the cryptographic key can be reversed (if it is even possible to reverse the cryptographic key).
+
+For users with drives that require a write after cryptographic erase, write after block erase, or have a PI formatted drive the best option would be to first run the cryptographic or block erase for the quickest possible erase, then the following overwrite will make the drive completely ready for reading and writing again. While this overwrite is not required, some host operating systems and software expect to be able to read some portions of the disk without error to even write a partition table, so this overwrite will make it possible to bypass this issue.
+
 ## Before Sanitization
 
 Before you begin sanitizing your data, there are a few steps you should take in order to ensure as much data is removed as possible:
@@ -125,3 +141,4 @@ For Pyrite devices, `revert` and `revertSP` do not necessarily remove any user d
 It is best to perform a `revert` or `revertSP` if at anytime this feature was activated, then follow it with one of the other sanitization methods in the table.
 
 **NOTE:** openSeaChest tools do not currently support `revert` or `revertSP`, however these options are available in the closed-source SeaChest_Erase and SeaChest_Security tools. Seagate has it on the internal Jira tracker to make these part of openSeaChest, but a timeline is not currently available.
+
