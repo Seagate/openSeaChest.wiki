@@ -131,6 +131,10 @@ commands sent by an application client
 * `Medium` - The physical location and material where data is stored. Examples are magnetic disks, optical disks, magnetic tape, NAND memory.
 * `Namespace` - A namespace is a quantity of non-volatile memory that may be formatted into logical blocks. Similar to the SCSI concept of a Logical Unit
 * `Nexus` - The relationship between two SCSI devices, and the SCSI initiator port and SCSI target port objects within those devices.
+* `Non-Volatile` - This term describes data or features that are saved across a power loss or power-cycle
+    * Non-Volatile cache is an example of a location within a storage device where user-data may reside temporarily, but is recoverable on power loss or a power-cycle
+    * Non-Volatile features are settings on a device that are changeable and persist across power loss and power cycles
+    * Non-Volatile medium is an example use to describe the permanent location where data is stored (ex: HDD platter or NAND flash) and persists across a power cycle.
 * `Obsolete` - (From ACS-6) keyword indicating that the designated bits, bytes, words, fields, and code values that may have been defined in previous standards are not defined in this standard and shall not be reclaimed for other uses in future standards
     * Note 1 to entry: Some degree of functionality may be required for items designated as “obsolete” to provide for 
 backward compatibility.
@@ -159,3 +163,6 @@ have the meaning or functionality as described in previous standards
 * `Spindle` - The component of a HDD that spins the magnetic medium
 * `Translator` - This is a device that translated one command standard to another device. It may be a hardware device, firmware, driver, or software. Most common: SAT to translate a SCSI CDB to an ATA TFR.
 * `Vendor Unique` or `Vendor Specific` or `Vendor Defined` - Behavior that is defined outside of standards and by the vendor that makes the device. This may be an HBA, SSD, HDD, OS, etc. This may also describe data that is reported by the device that is defined outside the scope of any standard and can only be interpreted correctly using a Vendor's own documentation or software.
+* `Volatile` - This term describes data or features that are not saved across a power loss or power-cycle
+    * Volatile cache is an example of a location within a storage device where user-data may reside temporarily, but is removed when the device loses power or is power-cycled.
+    * Volatile features are settings on a device that are changeable, but reset back to default values when the device loses power or is power-cycled
