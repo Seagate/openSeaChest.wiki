@@ -8,10 +8,12 @@ As you are reading the openSeaChest Wiki, you will likely come across various te
 * `ATA` - Advanced Technology Attachment
 * `ATAPI` - ATA Packet Interface
 * `BIOS` - Basic Input/Output System
+* `BPMR` - Bit Patterned Magnetic Recording
 * `CAM` - Common Access Method
     * Originally a committee that specified a common method to communicate with HDDs which lead to ATA standardization and modern standards committees of today.
 * `CDB` - Command Descriptor Block. A structure used to communicate a command from an application client to a device server having a fixed length of 6 bytes, 10 bytes, 12 bytes, or 16 bytes, or a variable length of between 12 and 260 bytes
 * `CHS` - Cylinder-Head-Sector addressing
+* `CLI` - Command Line Interface
 * `CMR` - Conventional Magnetic Recording
     * CMR encapsulates other recording technologies such as PMR, Zoned Bit Recording, HAMR, MAMR, and more. `Conventional` in this case means not using shingled magnetic recording to store data.
 * `CPU` - Central Processing Unit
@@ -26,9 +28,13 @@ As you are reading the openSeaChest Wiki, you will likely come across various te
 * `FDE` - Full Disk Encryption
 * `FeRAM` - Ferroelectric RAM
 * `FS` - File System
+* `GPT` - GUID Partition Table
+* `GUI` - Graphical User Interface
+* `GUID` - Global Unique ID
 * `HAMR` - Heat Assisted Magnetic Recording
 * `HBA` - Host Bus Adapter
 * `HDD` - Hard Disk Drive
+* `HDMR` - Heated-Dot Magnetic Recording (BPMR + HAMR)
 * `HM-SMR` - Host-Managed SMR
 * `HSMR` - Sometimes used to describe Host-Managed SMR, but sometimes used to describe Hybrid SMR devices capable of being run as host managed SMR or host managed CMR.
 * `ID` - Identifier
@@ -48,6 +54,7 @@ As you are reading the openSeaChest Wiki, you will likely come across various te
 * `LSB` - Least Significant Byte
 * `LUN` - Logical Unit Number
 * `MAMR` - Microwave Assisted Magnetic Recording
+* `MBR` - Master Boot Record
 * `MFM` - Modified Frequency Modulation
 * `MRAM` - Magnetoresistive RAM
 * `MSB` - Most Significant Byte
@@ -64,6 +71,7 @@ As you are reading the openSeaChest Wiki, you will likely come across various te
 * `PIO` - Programmed I/O
 * `POSIX` - The Portable Operating System Interface
 * `PMR` - Perpendicular Magnetic Recording
+* `PMR+` -PMR with Two Dimensional Magnetic Recording (TDMR) and/or Shingled Magnetic Recording (SMR)
 * `RAID` - Redundant Array of Independent Disks
 * `RAM` - Random Access Memory
 * `RLL` - Run Length Limited
@@ -87,7 +95,9 @@ As you are reading the openSeaChest Wiki, you will likely come across various te
     * This standard is under development by T10. Prior to this standard the nvmexpress committee provided a whitepaper on this behavior.
 * `SRAM` - Static RAM
 * `SSD` - Solid State Drive
+* `TDMR` - Two Dimensional Magnetic Recording
 * `TFR` - Task File Register(s)
+* `TUI` - Text User Interface
 * `UEFI` - Unified Extensible Firmware Interface
 * `USB` - Universal Serial Bus
     * In the context of openSeaChest, the focus of USB will be on Mass Storage devices, which follow the BOT (Bulk Only Transport) and UAS (USB Attached SCSI protocol) which use the SCSI command sets from T10.
