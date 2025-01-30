@@ -33,6 +33,13 @@ There are additional standards organizations that may define additional capabili
     * Ruby SSC
     * Opalite SSC
 * [PCIe](pcisig.com) - Peripheral Component Interconnect committee known for the PCI and PCIe connectors used by NVMe and SAS/SATA storage HBAs (among other things)
+* JEDEC - Joint Electron Device Engineering Council
+    * Most notable: 100B.01 for data units and terms in semiconductor industry
+* IDEMA - International Disk Drive Equipment and Materials Association
+    * Advanced Format documentation
+    * LBA-01 and LBA-02 standards for vendors to implement device capacity points. Superseded by SFF-8447
+* IEC - International Electrotechnical Commission
+    * Most notable: Data units
 * ISO - International Organization for Standardization
 * USB - specifically the interface of USB and the Bulk Only Transport (BOT) which uses T10 command standards for communication with storage devices. UAS (USB Attached SCSI) is governed by T10
 * [OCP](www.opencompute.org) - The Open Compute Project is a collection of drive vendors and their data center customers who have specific requirements for their drives. The specifications from OCP define which standardized features are required for data centers as well as what drive statistics/health/SMART data are required for a data center. While the specifications produced by OCP may impact drive features and capabilities this may not or may not affect what is adopted in the primary committees.
