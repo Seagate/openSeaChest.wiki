@@ -29,7 +29,7 @@ When issued a cryptographic erase request, this instructs the device to randomly
 
 Once a cryptographic erase has been performed, all data read back may be random, or some devices may return zeroes in place.
 
-A Sanitize crypto erase may be desribed as an Instant Secure Erase (ISE) by some vendors and software.
+A Sanitize crypto erase may be described as an Instant Secure Erase (ISE) by some vendors and software.
 
 Example of executing Sanitize Crypto Erase with openSeaChest_Erase: `openSeaChest_Erase -d <handle> --sanitize cryptoerase --poll --confirm this-will...`
 
@@ -78,7 +78,7 @@ This may be desired to verify what data was erased or to allow the user/host to 
 
 ## Other Sanitize Options
 
-Both NVMe and ZBD specifications added other fields to help with verifying a sanitize completed as expected upon completion most specifically targetting Zoned Devices.
+Both NVMe and ZBD specifications added other fields to help with verifying a sanitize completed as expected upon completion most specifically targeting Zoned Devices.
 
 In T10 and T13 (SATA and SAS) the `ZNR` option was added to tell zoned devices not to reset the write pointers when sanitize is complete so that the entire device can be read and verified.
 
