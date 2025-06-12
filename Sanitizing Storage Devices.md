@@ -142,3 +142,8 @@ It is best to perform a `revert` or `revertSP` if at anytime this feature was ac
 
 **NOTE:** openSeaChest tools do not currently support `revert` or `revertSP`, however these options are available in the closed-source SeaChest_Erase and SeaChest_Security tools. Seagate has it on the internal Jira tracker to make these part of openSeaChest, but a timeline is not currently available.
 
+## Seagate Sanitization Certifications
+
+Seagate has had reviews of hardware and software to certify that they sanitize data according to the standards.
+
+These are published here: https://www.seagate.com/enterprise-storage/enterprise-security/data-sanitization/
