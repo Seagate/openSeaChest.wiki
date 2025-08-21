@@ -377,9 +377,20 @@ The following table contains links to descriptions of various statistics/attribu
 |                                 |[Servo Activation Start Timestamp](#servo-activation-start-time-stamp)|Seagate HDD|
 |                                 |[Servo Activation Stop Timestamp](#servo-activation-stop-time-stamp)|Seagate HDD|
 
+### Seagate HDD SMART Attributes
 
-Below is a list of SMART attributes. Not all vendor attributes are listed as they may not be known. This list contains common attributes and some Seagate vendor unique attributes. These may link to the equivalent device statistics.
-One special note: The standardized requirements may vary slightly from a vendor's SMART attribute counter due to differences in what a vendor counts from what is required by the standard. This variation is minimal, but may be present.
+Below is a list of SMART attributes for Seagate HDDs and some older enterprise SSDs. This list contains common attributes and some Seagate vendor unique attributes. These may link to the equivalent device statistics.
+
+One special note: The standardized requirements in device statistics may vary slightly from a vendor's SMART attribute counter due to differences in what a vendor counts from what is required by the standard. This variation is minimal, but may be present.
+
+All Seagate HDD's will use the attributes from this list below.
+There may be some variation due to what the hardware and firmware in the drive is capable of monitoring.
+
+Examples: 
+* Drives with helium filled HDAs will support attribute 200, but drives with air filled HDAs will not support this attribute.
+* Older generation enterprise SSDs will support 230, 231, 235 but HDDs will not support any of these.
+* Older Seagate drives do not support monitoring head health with attribute 18 as this technology was developed later and is therefore only supported on newer generations.
+
 
 | # | SMART Attribute Name                                                                 |
 |---|--------------------------------------------------------------------------------------|
@@ -415,6 +426,9 @@ One special note: The standardized requirements may vary slightly from a vendor'
 |241|[Lifetime Writes from Host](#logical-sectors-written)                                 |
 |242|[Lifetime Reads from Host](#logical-sectors-read)                                     |
 |254|[Free Fall Event Count](#number-of-freefall-events-detected)                          |
+
+Note: Many Seagate SSDs use a different attribute list depending on the model.
+This documentation may be revised with that information in the future.
 
 ### Lifetime Power On Resets
 
