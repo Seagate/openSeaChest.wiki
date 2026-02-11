@@ -3,6 +3,10 @@
 ATA Security is a feature that has been part of the T13 standards since ATA-3 was published in 1997.
 This feature has stayed mostly the same since then with only a few changes here and there.
 
+> **⚠️ CRITICAL WARNING:** ATA Security can permanently lock your drive if used incorrectly. Once a password is set and forgotten, or if the drive locks due to incorrect password attempts, **data may be permanently inaccessible**. Always document passwords securely and understand the risks before using this feature.
+>
+> **It is strongly recommended that BIOS/UEFI manage ATA security** rather than software, as you may become locked out if the system does not support unlocking the drive upon reboot.
+
 ATA/ATAPI-4 added the Enhanced Security Erase mode to the feature, so to support enhanced security erase, a device must at least support this standard.
 
 In ACS-4 (2017), the restricted Sanitize Overrides Security feature was added.
@@ -13,7 +17,7 @@ The way this feature is most often used is by setting a password in a computer's
 
 The use of this feature does **NOT** imply that data is protected by encryption at rest. A device may or may not support encrypting data at rest with or without this feature.
 
-## Passwords
+## 🔐 Passwords
 
 ATA security defines two passwords:
 
@@ -146,7 +150,15 @@ Sometimes the HBA will try to identify the attached devices, but during this pro
 
 Sometimes you can get through all of the hardware initialization and booted into the OS, only to find your locked drive does not show up at all. Some OS's will only show drives which they can read the partition table from and that is not possible while the drive is in a locked state, so the system simply does not show it as attached and available.
 
-> Why does this feature even exist if it shouldn't be configured by software?
+> Why does this feature even exist if it should not be configured by software?
 
 When this feature was developed, it was the job of the BIOS to provide interaction with ATA security. Even a modern UEFI system still provides ATA security support through the security options available.
 While you can compile openSeaChest with the ability to set a password, it is not recommended due to the numerous issues observed trying to manage ATA security with software.
+
+---
+
+## Related Pages
+
+- **[Sanitizing Storage Devices](Sanitizing-Storage-Devices)** - Secure data erasure methods including ATA Security Erase
+- **[Introduction To Command Line Tools](Introduction-To-Command-Line-Tools)** - Getting started with openSeaChest
+- **[All Known Limitations](All-Known-Limitations)** - Platform-specific restrictions that may affect ATA Security

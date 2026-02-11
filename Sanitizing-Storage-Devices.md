@@ -2,6 +2,8 @@
 
 Sanitizing, deleting, or erasing data is an important part of a storage device when you are done using it and ready to repurpose it or destroy or recycle it.
 
+> **⚠️ Important:** Sanitization operations are **data-destructive**. Always verify you have the correct drive and ensure all important data is backed up before proceeding. See **[How To Check Drive Health](How-To-Check-Drive-Health)** if you need to verify drive health before sanitization.
+
 Over the years, advice on the best methods to remove all data from a device has changed, but often that information is still readily found searching the web. So what is the recommendation for today's storage devices?
 
 To help with this, there are a couple of standards around sanitizing storage devices:
@@ -15,7 +17,7 @@ Both of these standards focus on the most thorough way to remove all data from t
 
 This page will review the various methods available to sanitize your storage device according to these standards and assist with clearing up old advice and misinformation as best it can.
 
-## Modern Terminology
+## 📖 Modern Terminology
 
 One way to improve our understanding of sanitization is to use clear terminology describing what has been done to sanitize the data from it.
 
@@ -37,7 +39,7 @@ The term "format" is not nearly as useful as modern terms like "sanitize", "clea
 
 If you are seeing a listing for storage like this, ask a few questions to make sure you understand exactly what was done with previous user-data, and if you are sanitizing a drive yourself to resell, be descriptive about exactly what you have done!
 
-## Old Advice
+## 🕰️ Old Advice
 
 Most old advice is not necessarily incorrect or even bad...just outdated with the advancements that have been made to modern storage technology.
 
@@ -55,7 +57,7 @@ There is also a lot of bad advice on the web or even something as a complete mis
 
 >Delete the file-system
 
-While this may seem like it removed your data, it most likely did not do that at all. Many filesystem tools will simply remove the information at the beginning of the drive, but they will not overwrite and of your files. The faster this completes, the more likely your data is still accessible by simple software tools you can find on the web free of charge.
+While this may seem like it removed your data, it most likely did not do that at all. Many filesystem tools will simply remove the information at the beginning of the drive, but they will not overwrite any of your files. The faster this completes, the more likely your data is still accessible by simple software tools you can find on the web free of charge.
 
 >Reformat the file-system
 
@@ -112,6 +114,200 @@ If cryptographic erase is supported on the device, but it is not trusted for one
 
 For users with drives that require a write after cryptographic erase, write after block erase, or have a PI formatted drive the best option would be to first run the cryptographic or block erase for the quickest possible erase, then the following overwrite will make the drive completely ready for reading and writing again. While this overwrite is not required, some host operating systems and software expect to be able to read some portions of the disk without error to even write a partition table, so this overwrite will make it possible to bypass this issue.
 
+## Practical Command Examples
+
+This section provides command-line examples for the various sanitization methods available in openSeaChest_Erase.
+
+### Discovery: What Does My Drive Support?
+
+Before choosing a sanitization method, check what your drive supports:
+
+```bash
+openSeaChest_Erase -d PDx --showEraseSupport
+```
+
+This will display:
+- All supported sanitization methods
+- Whether each method is Purge or Clear level
+- A time estimate for completion
+- Methods organized from fastest to slowest (to the best of the software's ability)
+
+### Automatic Selection: Quickest Erase
+
+For most users, the simplest option is to let openSeaChest choose the fastest supported purge method:
+
+```bash
+openSeaChest_Erase -d PDx --performQuickestErase --poll --confirm this-will-erase-data
+```
+
+
+### Sanitize Commands (Purge Level)
+
+Sanitize commands are the modern, standards-based approach to data erasure and provide purge-level security.
+
+#### Sanitize Crypto Erase (Fastest)
+
+```bash
+openSeaChest_Erase -d PDx --sanitize cryptoErase --poll --confirm this-will-erase-data
+```
+
+Instantaneous erasure by changing the encryption key. All data becomes unreadable immediately.
+
+#### Sanitize Block Erase (Fast)
+
+```bash
+openSeaChest_Erase -d PDx --sanitize blockErase --poll --confirm this-will-erase-data
+```
+
+Erases all NAND blocks on SSDs. Faster than overwrite, slower than crypto erase.
+
+#### Sanitize Overwrite (Thorough)
+
+Basic overwrite with default pattern (zeros):
+```bash
+openSeaChest_Erase -d PDx --sanitize overwrite --poll --confirm this-will-erase-data
+```
+
+Custom pattern with multiple passes:
+```bash
+openSeaChest_Erase -d PDx --sanitize overwrite --pattern=repeat:0x1234ABCD --overwritepasses=16 --poll --confirm this-will-erase-data
+```
+
+With invert pattern between passes (IPBP - Invert Pattern Between Passes):
+```bash
+openSeaChest_Erase -d PDx --sanitize overwrite --pattern=repeat:0x1234ABCD --ipbp --overwritepasses=3 --poll --confirm this-will-erase-data
+```
+
+**Pattern Options:**
+- `repeat:0xABCD` - Repeat a hex pattern
+- `random` - Generates one 32-bit random number and duplicates it across all sectors (only available on some methods)
+- Default behavior if `--pattern` omitted typically uses zeroes (rarely manufacturer-specific patterns on some methods like ATA Enhanced Security Erase)
+
+**Overwrite Passes:**
+- `--overwritepasses=1` - Single pass (sufficient for modern drives)
+- `--overwritepasses=3` - Three passes (common regulatory requirement)
+- `--overwritepasses=16` - Maximum for SATA and NVMe
+- `--overwritepasses=31` - Maximum for SAS
+
+### ATA Security Erase (SATA Drives)
+
+#### Enhanced Security Erase (Purge Level - Recommended)
+
+Enhanced mode is purge-level and does not require restoring max LBA:
+
+```bash
+openSeaChest_Erase -d PDx --ataSecureErase enhanced --poll --confirm this-will-erase-data
+```
+
+#### Normal Security Erase (Clear Level)
+
+Normal mode is clear-level and **requires** restoring max LBA first:
+
+**Step 1: Restore Max LBA**
+```bash
+openSeaChest_Erase -d PDx --eraseRestoreMaxPrep
+```
+
+If DCO is active, you may need to reboot and run again.
+
+**Step 2: Normal Security Erase**
+```bash
+openSeaChest_Erase -d PDx --ataSecureErase normal --poll --confirm this-will-erase-data
+```
+
+**Note:** If the erase is interrupted (power loss, system crash), the drive will be in a locked state. openSeaChest will attempt to automatically unlock and remove the password to prevent you from being stuck in this state. See **[ATA Security Feature](ATA-Security-Feature)** for additional recovery information if needed.
+
+### NVMe Format
+
+NVMe drives use the Format NVM command with secure erase options. Available in both openSeaChest_Erase and openSeaChest_Format:
+
+#### Secure User Erase (Clear Level)
+```bash
+openSeaChest_Erase -d PDx --nvmFormat current --secureErase userErase --poll --confirm this-will-erase-data
+```
+
+Alternatively using openSeaChest_Format:
+```bash
+openSeaChest_Format -d PDx --nvmFormat current --secureErase userErase --poll --confirm this-will-erase-data
+```
+
+#### Crypto Erase (Clear/Purge depending on vendor documentation)
+```bash
+openSeaChest_Erase -d PDx --nvmFormat current --secureErase cryptoErase --poll --confirm this-will-erase-data
+```
+
+Alternatively using openSeaChest_Format:
+```bash
+openSeaChest_Format -d PDx --nvmFormat current --secureErase cryptoErase --poll --confirm this-will-erase-data
+```
+
+**Note:** Check vendor documentation to determine if crypto erase is considered purge-level for your specific drive.
+
+### SCSI/SAS Format Unit
+
+Format Unit on SCSI/SAS drives. Available in both openSeaChest_Erase and openSeaChest_Format:
+
+#### Basic Format (Clear Level)
+```bash
+openSeaChest_Erase -d /dev/sgx --formatUnit current --poll --confirm this-will-erase-data
+```
+
+Alternatively using openSeaChest_Format:
+```bash
+openSeaChest_Format -d /dev/sgx --formatUnit current --poll --confirm this-will-erase-data
+```
+
+#### With Security Initialize (Purge Level - rarely supported)
+```bash
+openSeaChest_Erase -d /dev/sgx --formatUnit current --securityInitialize --poll --confirm this-will-erase-data
+```
+
+Alternatively using openSeaChest_Format:
+```bash
+openSeaChest_Format -d /dev/sgx --formatUnit current --securityInitialize --poll --confirm this-will-erase-data
+```
+
+**Note:** Seagate does not support the security initialize bit. T10 standards recommend using Sanitize instead.
+
+### Write Same (SATA/SAS)
+
+Write a specific pattern to all blocks. Requires a starting LBA (use 0 for full drive):
+
+```bash
+openSeaChest_Erase -d /dev/sgx --writeSame 0 --pattern random --poll --confirm this-will-erase-data
+```
+
+To specify a specific range instead of the full drive:
+```bash
+openSeaChest_Erase -d /dev/sgx --writeSame 0 --writeSameRange 1000 --pattern repeat:0x00 --poll --confirm this-will-erase-data
+```
+
+This is a clear-level method. Use sanitize overwrite for purge-level security.
+
+### Monitoring Progress
+
+All erase operations support the `--poll` flag to show progress. For operations you start without `--poll`, you can check status separately using the `--progress` option.
+
+For sanitize operations:
+```bash
+openSeaChest_Erase -d PDx --progress sanitize
+```
+
+For format operations:
+```bash
+openSeaChest_Erase -d PDx --progress format
+```
+
+For write same operations:
+```bash
+openSeaChest_Erase -d PDx --progress writesame
+```
+
+This displays:
+- Whether the specified erase operation is in progress
+- Estimated time remaining (if available)
+- Current operation status
+
 ## Before Sanitization
 
 Before you begin sanitizing your data, there are a few steps you should take in order to ensure as much data is removed as possible:
@@ -147,3 +343,86 @@ It is best to perform a `revert` or `revertSP` if at anytime this feature was ac
 Seagate has had reviews of hardware and software to certify that they sanitize data according to the standards.
 
 These are published here: https://www.seagate.com/enterprise-storage/enterprise-security/data-sanitization/
+
+## Physical Destruction
+
+Physical destruction should **only be performed after** all other sanitization methods have been attempted. Always try a purge-level or clear-level erasure first.
+
+### Why Sanitize Before Physical Destruction?
+
+Even destroyed drives can potentially have data recovered in specialized laboratories:
+- **HDDs:** Individual platters can be read if not severely damaged, even after being removed from the drive
+- **SSDs:** NAND chips can be removed from destroyed circuit boards and read with specialized equipment
+- **Shredded drives:** Large fragments may still contain readable data
+
+Performing a purge-level sanitization before physical destruction ensures data is cryptographically or physically unrecoverable, even if destruction is incomplete.
+
+### Required Personal Protective Equipment (PPE)
+
+**⚠️ CRITICAL SAFETY WARNING:** Always wear appropriate PPE during physical destruction to protect yourself from serious injury.
+
+#### Mandatory PPE for All Destruction Methods:
+
+- **👁️ Eye Protection:** Safety glasses or goggles rated for impact protection
+  - Protects from airborne debris, fragments, and particles
+  - Must meet ANSI Z87.1 or equivalent safety standard
+  - Side shields recommended for additional protection
+
+- **🧤 Gloves:** Heavy-duty work gloves or cut-resistant gloves
+  - Protects from sharp edges, metal fragments, and chemical exposure
+  - Choose chemical-resistant gloves if using chemical destruction methods
+  - Replace if damaged or contaminated
+
+- **😷 Face Mask/Respirator:** Dust mask (N95/FFP2) or respirator
+  - Protects from airborne particles, dust, and fumes
+  - Essential when drilling, grinding, or using chemicals
+  - Use chemical-rated respirator for acid/chemical methods
+
+- **👂 Ear Protection:** Earplugs or earmuffs (for loud methods)
+  - Protects hearing from damage during drilling, crushing, or shredding
+  - Required for any method producing sustained noise above 85 dB
+  - Use both plugs and muffs for very loud operations
+
+#### Additional Safety Considerations:
+
+- **Ventilation:** Perform destruction in well-ventilated areas or outdoors
+- **Workspace:** Use a stable work surface and secure the drive before destruction
+- **Containment:** Use a containment box or tarp to catch debris and fragments
+- **Disposal:** Follow local regulations for disposal of electronic waste and hazardous materials
+- **Professional Services:** Consider professional shredding/destruction services for large volumes or high-security requirements
+
+### Destruction Methods (After Sanitization)
+
+Once sanitization is complete, these methods ensure physical destruction:
+
+#### Mechanical Methods:
+- **Professional shredding:** Industrial shredders designed for electronics (recommended for bulk)
+- **Drilling:** Multiple holes through platters (HDDs) or NAND chips (SSDs)
+- **Crushing:** Industrial crushers or hydraulic presses
+- **Disassembly + platter destruction:** Remove platters and physically bend/break them
+  - **⚠️ Glass Platter Warning:** Modern drives often use glass platters which shatter into very small, sharp shards when dropped or broken. Do not attempt to repurpose platters (e.g., as mirrors) as they are coated with various chemicals for drive operation that may not be safe for other uses. Glass platters can shatter unexpectedly, creating dangerous sharp fragments.
+
+#### Chemical Methods (Specialized):
+- **Acid dissolution:** Only in controlled, professional environments with proper hazmat handling
+- **Not recommended for general users** due to extreme safety and environmental risks
+
+### Professional Services
+
+For organizations with compliance requirements (GDPR, HIPAA, DoD, etc.), professional destruction services offer:
+- Certified purge-level sanitization
+- Witnessed destruction
+- Certificates of destruction for compliance documentation
+- Proper recycling and disposal
+- Protection from liability
+
+**Remember:** Physical destruction alone, without prior sanitization, is **not sufficient** for high-security data. Always sanitize first, then destroy.
+
+---
+
+## Related Pages
+
+- **[Sanitize Feature](Sanitize-Feature)** - In-depth technical details about sanitize commands
+- **[How To Check Drive Health](How-To-Check-Drive-Health)** - Verify drive health before sanitization operations
+- **[ATA Security Feature](ATA-Security-Feature)** - ATA Security Erase as a sanitization method
+- **[Format, Fast Format, And Sector Sizes](Format,-Fast-Format,-And-Sector-Sizes)** - Understanding format vs sanitization
+- **[Introduction To Command Line Tools](Introduction-To-Command-Line-Tools)** - Getting started with openSeaChest

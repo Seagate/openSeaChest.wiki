@@ -1,12 +1,14 @@
 # Everything to know about Format, Fast Format, and Sector Sizes
 
+> **⚠️ CRITICAL WARNING:** Format operations are **data-destructive** and may **permanently erase all data** on your drive. These operations change the physical layout of sectors on the medium and cannot be undone. Always ensure you have backups of all important data before performing any format operation.
+
 There is a lot of misinformation, bad information, and out of date information spread around the web when it comes to formatting drives and how sector sizes impact usability and performance.
 
 This page will provide up to date and accurate information as well as provide information about when old information came about.
 
 Before getting too far the term `format` must be defined.
 
-## The Term Format
+## 📝 The Term Format
 
 In the context of this Wiki the term `format` means performing a device configuration changing command that instructs the device firmware to rewrite the layout of the disk sectors before use.
 
@@ -42,7 +44,7 @@ This is a short list of the commands that perform a format as defined in this pa
 * Restore Elements and Rebuild (SAS/SATA)
 * ZBD's that support Zone Domains and/or Zone Realms have other commands to change the medium's formatting for performance optimization of the zones and recording types they support.
 
-## Sector Sizes
+## 💾 Sector Sizes
 
 The legacy sector size of all HDDs and SSDs has been 512 bytes in size.
 
@@ -195,3 +197,11 @@ Software from these old days may have had the ability to test which interleave w
 Today, interleaves are a rarely remembered thing of the past for most and some people likely have never heard of them.
 
 In the original SCSI standard the command Format Unit (which still exists today) supported a field to specify an interleave value as this was developed at the time when an interleave could still be valuable. An interleave table was not needed as the SCSI controller on the drive would figure it out, you simply passed a value in this field for the desired interleave. Official standards only defined a value of 0 or 1 for this field leaving all other options vendor specific. Later SCSI standards made this obsolete and this field was eventually retired. The byte originally used for the interleave is now used to specify which mode of Fast Format to use.
+
+---
+
+## Related Pages
+
+- **[Sanitizing Storage Devices](Sanitizing-Storage-Devices)** - Data erasure methods (format is NOT erasure)
+- **[Drive Health and SMART](Drive-Health-and-SMART)** - Understanding drive health before format operations
+- **[Introduction To Command Line Tools](Introduction-To-Command-Line-Tools)** - Getting started with openSeaChest

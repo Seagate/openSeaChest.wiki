@@ -90,7 +90,7 @@ OpenSeaChest_Erase supports passing either the `--znr` or `--nodeallocate` optio
 
 ### Sanitize Taking a Long Time or Longer than Expected
 
-Sometimes a system/HBA/driver may not understand that a sanitize is in progress and instead think something has stopped working on the device. When this happens it will attempt recovery by resetting the device...sometimes over and over again. While a device is sanitizing, it must respond to these resets, save it's progress, reset, then restart sanitizing again. All of these interruptions add up over time and slow down the process of sanitizing the device. 
+Sometimes a system/HBA/driver may not understand that a sanitize is in progress and instead think something has stopped working on the device. When this happens it will attempt recovery by resetting the device...sometimes over and over again. While a device is sanitizing, it must respond to these resets, save its progress, reset, then restart sanitizing again. All of these interruptions add up over time and slow down the process of sanitizing the device. 
 
 This will most likely be seen during an overwrite since that takes the longest to complete.
 

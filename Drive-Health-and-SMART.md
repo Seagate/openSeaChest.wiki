@@ -1,12 +1,70 @@
+
 # Drive Health and SMART
 
-One of the most popular parts of tools for HDDs and SSDs is to pull information about how a drive is performing in order to try and predict failures.
+Understanding the health of your hard drive or SSD is critical for data safety and reliability. Modern drives provide a wealth of self-monitoring data, most commonly through SMART (Self-Monitoring, Analysis, and Reporting Technology) and, increasingly, through standardized device statistics.
 
-This technology was first introduced as SMART (Self-Monitoring and Reporting Technology) in 1995 by the SSF (Small form factor) Committee.
+This page is a technical deep-dive companion to the [How To Check Drive Health](How-To-Check-Drive-Health) guide. Here, you'll find:
+- How SMART and device statistics work across ATA, SCSI, and NVMe
+- How to use openSeaChest (and a mention of other open source tools like smartctl)
+- How to interpret drive health data safely and accurately
+- Vendor-specific notes and common pitfalls
 
-SMART was created in order to help catch the most common causes of HDD failure of the time in a standardized way. The most common failures of drives from this time are not much different from modern drives: bad media and bad heads. There are other things that can cause pre-mature drive failure, but these are the most common.
+> **🚀 Looking for step-by-step guidance?**
+> See **[How To Check Drive Health](How-To-Check-Drive-Health)** for a practical workflow. This page is for users who want to understand the technical details behind the tools.
 
-In this Wiki page SMART and other methods of reporting drive health will be discussed as it pertains to the standards and specifications that govern modern drives and will attempt to clear up common misconceptions and incorrect interpretations of this data.
+---
+
+## ⚠️ Before You Begin: Safety and Best Practices
+
+- **Always back up important data before running diagnostics.**
+- **All examples use placeholders like `PDX` (Windows) or `/dev/sgX` (Linux/Unix).** Replace these with your actual device handle from a scan.
+- **Be careful interpreting SMART data.** Attribute meanings, thresholds, and reporting formats are vendor-specific and may change between models or firmware versions.
+- **If in doubt, consult your drive vendor's documentation or support.**
+
+---
+
+## Tooling: openSeaChest and Other Options
+
+
+This guide is focused on using **openSeaChest** for accessing SMART and device statistics on Seagate and many other drives. openSeaChest is cross-platform and supports ATA, SCSI, and NVMe devices.
+
+**Other open source tools:**
+- [smartctl](https://www.smartmontools.org/) (part of smartmontools) is widely used and supports many of the same features. Syntax and output may differ, but the underlying data is similar.
+- [CrystalDiskInfo](https://crystalmark.info/en/software/crystaldiskinfo/) is a popular open source graphical tool for viewing SMART data on Windows.
+- Most drive vendors provide their own utilities, but openSeaChest, smartctl, and CrystalDiskInfo are the most common open source options.
+
+All of these tools provide similar information, but this documentation will focus on openSeaChest usage and output.
+
+**Standardized Device Statistics:**
+The industry is moving toward standardized device statistics (especially for new drives), which provide consistent, vendor-neutral health and usage counters. openSeaChest supports these statistics where available, and you should prefer them over legacy SMART attributes when possible.
+
+---
+
+## 📑 Table of Contents
+
+- [Understanding SMART](#understanding-smart)
+  - [Standardized SMART (ATA)](#standardized-smart-ata)
+    - [Common SMART Attributes](#common-smart-attributes)
+  - [Replacing SMART Attributes with Standardized Statistics](#replacing-smart-attributes-with-standardized-statistics)
+  - [Standardized SMART (SCSI)](#standardized-smart-scsi)
+    - [SCSI Log Pages and Counters](#scsi-log-pages-and-counters)
+  - [Standardized SMART (NVMe)](#standardized-smart-nvme)
+- [Definitions of Statistics and Attributes](#definitions-of-statistics-and-attributes)
+  - [Seagate HDD SMART Attributes](#seagate-hdd-smart-attributes)
+  - [Lifetime Power On Resets](#lifetime-power-on-resets)
+  - [Power On Hours](#power-on-hours)
+  - [Logical Sectors Written](#logical-sectors-written)
+  - [Number of Write Commands](#number-of-write-commands)
+  - [Logical Sectors Read](#logical-sectors-read)
+  - [Number of Read Commands](#number-of-read-commands)
+  - [Date And Time Timestamp](#date-and-time-timestamp)
+  - [Pending Error Count](#pending-error-count)
+  - [Workload Utilization](#workload-utilization)
+  - [Utilization Usage Rate](#utilization-usage-rate)
+  - [Resource Availability](#resource-availability)
+  - [Random Write Resources Used](#random-write-resources-used)
+
+---
 
 ## Understanding SMART
 
