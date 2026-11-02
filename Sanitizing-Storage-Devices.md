@@ -75,7 +75,13 @@ The best practice is to always use a method capable of meeting a `purge` in orde
 
 Be aware that businesses in some countries may have specific requirements for user-data erasure. For example, The EU's GDPR and Lot 9 set specific requirements for businesses to remove a user's data. This wiki will not be able to capture all of these requirements, but the methods described in here will help you figure out how to best meet these legal requirements.
 
-| Sanitization Method | Drive Type Supported | Classification |
+This table shows the classification of various erase methods by IEEE2883r2022.
+Be aware that this is based on the way the standards describe each method and the areas required to be sanitized by each method.
+A vendor may have their own classification of each method based on what they know their drives and firmware are capable of.
+For example, Seagate publishes this page to give an honest review of device capabilities and the complexities that arise with bad sectors, misaligned writes, bad heads, depopulated heads, and more that can affect the realistic level of sanitization that will be accomplished:
+[https://www.seagate.com/support/secure-erase-matrix/](https://www.seagate.com/support/secure-erase-matrix/)
+
+| Sanitization Method | Drive Type Supported | IEEE Classification |
 |---------------------|----------------------|----------------|
 | Sanitize Crypto Erase| SAS, SATA, NVMe     | Purge          |
 | Sanitize Block Erase | SAS, SATA, NVMe     | Purge          |
