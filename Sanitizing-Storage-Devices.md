@@ -39,21 +39,9 @@ The term "format" is not nearly as useful as modern terms like "sanitize", "clea
 
 If you are seeing a listing for storage like this, ask a few questions to make sure you understand exactly what was done with previous user-data, and if you are sanitizing a drive yourself to resell, be descriptive about exactly what you have done!
 
-## 🕰️ Old Advice
-
-Most old advice is not necessarily incorrect or even bad...just outdated with the advancements that have been made to modern storage technology.
-
-Many of the old sanitization techniques focus on multiple overwrite passes with various patterns used on each pass over the drive. The reason for these techniques was that at the time these were developed HDDs had a small space between the tracks where the data would be read and written.
-
-With the technology at that time, it was even possible to read data from these small gaps even after a single overwrite due to these spaces retaining some amount of a magnetic field from the original data written to the tracks nearby.
-
-Modern HDDs do not have this problem as there is no longer any adjacent space between tracks, so there is nothing that can be recovered attempting to read between tracks. There are many people today who agree that a single overwrite pass is sufficient to remove all user data from the drive since these gaps no longer exist.
-
-If you apply these old multiple-pass overwrite techniques on modern storage devices it still effectively removes the data from it, however it does so at the cost of your time. On today's HDDs it takes approximately 2 hours per Terabyte to erase, so on a 30TB drive, you will be waiting approximately 60 hours for one pass...some of these old techniques may require 10 passes to complete. That is a LONG time to wait for no additional security from removing old data.
-
 ## Bad Advice
 
-There is also a lot of bad advice on the web or even something as a complete misunderstanding on what is necessary to really remove all user data from a device.
+There is a lot of bad advice on the web or even something as a complete misunderstanding on what is necessary to really remove all user data from a device.
 
 >Delete the file-system
 
@@ -343,6 +331,40 @@ For Pyrite devices, `revert` and `revertSP` do not necessarily remove any user d
 It is best to perform a `revert` or `revertSP` if at anytime this feature was activated, then follow it with one of the other sanitization methods in the table.
 
 **NOTE:** openSeaChest tools do not currently support `revert` or `revertSP`, however these options are available in the closed-source SeaChest_Erase and SeaChest_Security tools. Seagate has it on the internal Jira tracker to make these part of openSeaChest, but a timeline is not currently available.
+
+## Multiple Overwrite Passes
+
+Performing multiple overwrite passes can be useful to mitigate some unlikely issues that can arise during a data sanitization using a method that does an overwrite. The downside to more overwrite passes is how much more time it will take to complete a sanitization. For HDD's, a good approximation of the time it takes to complete a single pass is ~2 hours per Terabyte.
+
+An issue that can occur on HDDs is that when writing, if the head goes off-track or is not perfectly aligned over a track when writing, it may leave behind some information. Multiple overwrite passes allows the drive multiple opportunities to write to the sector and further minimize the possibilities of these issues occuring.
+
+Inside openSeaChest, as well as the Sanitize Overwrite specifications, it is possible to request multiple overwrite passes during sanitize as well as to invert the data pattern between each pass. On SATA and NVMe devices the maximum is 16 passes and on SAS devices the maximum is 31 passes.
+
+Inverting the data pattern forces each bit to change states during each pass and this may reduce the probability of leaving behind any previous data.
+
+Note that modern HDD tracks are significantly closer to each other than in the past. The effort and technology required to even attempt recovery between tracks is extremely high. Even if the technology is available to a person trained for this level of recovery, the cost will also be extremely high to attempt this recovery. There is no guarantee recovery of data between tracks or due to off-track writes will even be successful; even after a single overwrite pass.
+
+Approximate sanitize overwrite times of a 16TB HDD:
+| # of Passes | Approximate Time to Complete |
+|-------------|------------------------------|
+|     1       | 32 Hours (1 day, 8 hours)|
+|     2       | 64 Hours (2 days, 16 hours) |
+|     3       | 96 Hours (4 days)           |
+|     4       | 128 Hours (5 days, 8 hours) |
+|     5       | 175 Hours (7 days, 8 hours) |
+|     6       | 192 Hours (8 days)          |
+|     7       | 224 Hours (9 days, 8 hours) |
+|     8       | 256 Hours (10 days, 16 hours) |
+|     9       | 288 Hours (12 days)         |
+|    10       | 320 Hours (13 days, 8 hours)|
+|    11       | 352 Hours (14 days, 16 hours)|
+|    12       | 384 Hours (16 days)         |
+|    13       | 416 Hours (17 days, 8 hours)|
+|    14       | 448 Hours (18 days, 16 hours)|
+|    15       | 480 Hours (20 days)         |
+|    16       | 512 Hours (21 days, 8 hours)|
+
+Due to the time required and the remaining theoretical data after an overwrite a crypto erase is a far better alternative than overwriting data alone.
 
 ## Seagate Sanitization Certifications
 
