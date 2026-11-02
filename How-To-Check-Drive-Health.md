@@ -220,7 +220,7 @@ sudo ./openSeaChest_SMART -d <handle> --smartAttributes raw       # Raw hexadeci
 **For SCSI/SAS drives:**
 ```bash
 # SCSI uses Device Statistics (standardized)
-sudo ./openSeaChest_Info -d <handle> --deviceStatistics
+sudo ./openSeaChest_SMART -d <handle> --deviceStatistics
 ```
 
 > **Note:** For SATA drives, we recommend using `--deviceStatistics` over SMART attributes when available. Device Statistics provide standardized values that are consistent across vendors, while SMART attribute raw values are reported differently by each manufacturer.
@@ -257,7 +257,7 @@ Focus on these critical attributes (ATA drives):
 > - **Reallocated sectors (ID 5):** Small amounts are normal over a drive's lifetime. Slow increases over years are less concerning than sudden large increases.
 > - **Seagate SMART attributes:** Raw values are reported differently than other vendors. See [Drive Health and SMART](Drive-Health-and-SMART) page for Seagate-specific interpretation.
 > - **For SATA drives:** Use `--deviceStatistics` instead for standardized, vendor-agnostic metrics.
-> - **For CRC errors (ID 199):** Also check SATA Phy Events log (`openSeaChest_Logs -d <handle> --showPhyEvents`) for more standardized reporting.
+> - **For CRC errors (ID 199):** Also check SATA Phy Events log (`openSeaChest_SMART -d <handle> --showPhyEvents`) for more standardized reporting.
 
 **SCSI/SAS drives** use Device Statistics instead. Look for:
 - Non-Medium Error Count (any non-zero value)
@@ -283,16 +283,16 @@ The Drive Self-Test (DST) is a built-in diagnostic routine that checks drive fun
 **Option 1: Run and wait for completion (easiest):**
 ```bash
 # Start DST and automatically poll until complete
-sudo ./openSeaChest_Basics -d <handle> --shortDST --poll
+sudo ./openSeaChest_SMART -d <handle> --shortDST --poll
 ```
 
 **Option 2: Run in background and check progress manually:**
 ```bash
 # Start the short DST
-sudo ./openSeaChest_Basics -d <handle> --shortDST
+sudo ./openSeaChest_SMART -d <handle> --shortDST
 
 # The test runs in the background. Check progress:
-sudo ./openSeaChest_Basics -d <handle> --progress dst
+sudo ./openSeaChest_SMART -d <handle> --progress dst
 ```
 
 The short DST typically takes **1-2 minutes** on most drives.
@@ -360,7 +360,7 @@ Drive logs provide detailed error history and statistics.
 
 ```bash
 # View recent errors logged by the drive (SATA/ATA only)
-sudo ./openSeaChest_Logs -d <handle> --smartErrorLog
+sudo ./openSeaChest_SMART -d <handle> --showSMARTErrorLog comprehensive
 ```
 
 **Understanding SMART Error Logs:**
@@ -391,7 +391,7 @@ sudo ./openSeaChest_Logs -d <handle> --farm --farmLog --outputPath ./farm_log.tx
 **For SCSI/SAS drives:**
 ```bash
 # Device statistics
-sudo ./openSeaChest_Info -d <handle> --deviceStatistics
+sudo ./openSeaChest_SMART -d <handle> --deviceStatistics
 ```
 
 **What to look for in logs:**
@@ -424,7 +424,7 @@ If previous tests show issues or you need thorough verification, run the **long 
 
 ```bash
 # Get drive info including DST time estimate
-sudo ./openSeaChest_Basics -d <handle> -i | grep -i "dst"
+sudo ./openSeaChest_SMART -d <handle> -i | grep -i "dst"
 ```
 
 **⏱️ Important notes:**
@@ -438,16 +438,16 @@ sudo ./openSeaChest_Basics -d <handle> -i | grep -i "dst"
 **Option 1: Run and poll until complete:**
 ```bash
 # Start DST and automatically poll until complete
-sudo ./openSeaChest_Basics -d <handle> --longDST --poll
+sudo ./openSeaChest_SMART -d <handle> --longDST --poll
 ```
 
 **Option 2: Run in background:**
 ```bash
 # Start the long DST
-sudo ./openSeaChest_Basics -d <handle> --longDST
+sudo ./openSeaChest_SMART -d <handle> --longDST
 
 # Check progress periodically
-sudo ./openSeaChest_Basics -d <handle> --progress dst
+sudo ./openSeaChest_SMART -d <handle> --progress dst
 ```
 
 **Important:**
@@ -474,7 +474,7 @@ If tests revealed pending sectors (SMART ID 197 or 198), you can often fix these
 
 ```bash
 # This will find bad sectors and tell the drive to reallocate them
-sudo ./openSeaChest_Basics -d <handle> --dstAndClean --poll
+sudo ./openSeaChest_SMART -d <handle> --dstAndClean --poll
 ```
 
 **What this does:**
@@ -655,28 +655,28 @@ sudo ./openSeaChest_SMART -d <handle> --deviceStatistics
 sudo ./openSeaChest_SMART -d <handle> --showNVMeHealth
 
 # 4. Run short DST with auto-polling (1-2 minutes)
-sudo ./openSeaChest_Basics -d <handle> --shortDST --poll
+sudo ./openSeaChest_SMART -d <handle> --shortDST --poll
 
 # 5. Check DST results
-sudo ./openSeaChest_Logs -d <handle> --showDSTLog
+sudo ./openSeaChest_SMART -d <handle> --showDSTLog
 
 # 6. View SMART error log (SATA only)
-sudo ./openSeaChest_Logs -d <handle> --smartErrorLog
+sudo ./openSeaChest_SMART -d <handle> --showSMARTErrorLog comprehensive
 
 # 7. Fix pending defects (run after backup!)
-sudo ./openSeaChest_Basics -d <handle> --dstAndClean --poll
+sudo ./openSeaChest_SMART -d <handle> --dstAndClean --poll
 
 # 8. Run long DST with auto-polling (hours - use -i first for time estimate)
-sudo ./openSeaChest_Basics -d <handle> --longDST --poll
+sudo ./openSeaChest_SMART -d <handle> --longDST --poll
 
 # 9. Check progress of background test (if not using --poll)
-sudo ./openSeaChest_Basics -d <handle> --progress dst
+sudo ./openSeaChest_SMART -d <handle> --progress dst
 
 # 10. Check all drives at once
 sudo ./openSeaChest_SMART -d all --smartCheck
 
 # 11. Check SATA Phy Events (for CRC errors - standardized location)
-sudo ./openSeaChest_Logs -d <handle> --showPhyEvents
+sudo ./openSeaChest_SMART -d <handle> --showPhyEvents
 ```
 
 ---
