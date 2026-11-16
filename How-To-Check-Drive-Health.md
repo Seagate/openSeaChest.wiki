@@ -303,7 +303,7 @@ After the test completes:
 
 ```bash
 # View DST results
-sudo ./openSeaChest_Logs -d <handle> --showDSTLog
+sudo ./openSeaChest_SMART -d <handle> --showDSTLog
 ```
 
 ### Interpreting DST Results
@@ -459,7 +459,7 @@ sudo ./openSeaChest_SMART -d <handle> --progress dst
 
 ```bash
 # After completion, check DST log
-sudo ./openSeaChest_Logs -d <handle> --showDSTLog
+sudo ./openSeaChest_SMART -d <handle> --showDSTLog
 ```
 
 ---
