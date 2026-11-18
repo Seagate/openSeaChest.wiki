@@ -61,15 +61,15 @@ First unmount/unplug the USB device and run the following command as root:
 
 `# cat /sys/module/usb_storage/parameters/quirks`
 
-`# echo "0x0bc2:u" > /sys/module/usb_storage/parameters/quirks`
+`# echo "<vid>:<pid>:u" > /sys/module/usb_storage/parameters/quirks`
 
-`# cat /sys/module/usb_storage/parameters/quirks 0x0bc2:u`
+(Example with real VID/PID):
+`# echo "0xbc2:0xab13:u" > /sys/module/usb_storage/parameters/quirks`
+
+`# cat /sys/module/usb_storage/parameters/quirks`
 
 Reboot the System with the drive attached to enable this change.
 This will last for this one reboot cycle and then it will disable itself again.
-
-NOTE: Only a VID (`0BC2`) is specified in this example as this seemed to work for any Seagate USB PID value when it was tested internally, however most documentation shows providing both the VID and PID as `vid:pid:flags` so you may want to specify both values in your case.
-Other methods of allowing these passthrough commands were only found to work when both VID and PID were specified.
 
 ### Modprobe
 
@@ -81,12 +81,21 @@ As root/sudo:
 
 `# modprobe usb-storage options quirks=VID:PID:u`
 
+Example with real VID/PID
+`# modprobe usb-storage options quirks=0x0bc2:0xab13:u`
+
 ## Permanent
 
 Similar to the TCG method above, adding the kernel boot option to your kernel boot loader will store this change to occur every time the system boots.
+
+Check your distribution's documentation for the correct method of modifying your kernel boot options. It may vary and depend on which tools are available from the distribution's repository, which bootloader is used (GRUB, rEFInd, syslinux, etc), or if it's an atomic OS such as Fedora Atomic or a derivative such as Bazzite.
 
 Add the following line with you VID/PID value (`0x????:0x????;flags`):
 
 Disabling UAS: `usb-storage.quirks=vid:pid:u`
 
+Example with a real VID/PID: `usb-storage.quirks=0x0bc2:0xab13:u`
+
 Allowing ATA passthrough and UAS mode: `usb-storage.quirks=vid:pid:`
+
+Example with a real VID/PID: `usb-storage.quirks=0x0bc2:0xab13:`
